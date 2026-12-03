@@ -10,6 +10,7 @@ Ruby をソースから組むとき、ビルドフラグを変えるだけで速
 |---|---|---|
 | `base` | `./configure --enable-shared --disable-install-doc --enable-yjit`（Ruby の既定の `-O3`） | 基準。公式の `ruby` イメージと同じ、共有ライブラリの `libruby.so` を使う形 |
 | `fsi` | `base` + `-fno-semantic-interposition` | `libruby.so` の中から公開 API（`rb_*`）を呼ぶところで、インライン化や直接呼び出しを許す。内部の関数は Ruby がもともと `-fvisibility=hidden` で隠している |
+| `bsym` | `fsi` + `DLDFLAGS=-Wl,-Bsymbolic-functions` | `libruby.so` の中の関数どうしの呼び出しを、リンク時に直接つなぐ。`-fno-semantic-interposition` だけでは、ソースファイルをまたぐ呼び出しは PLT を通ったまま。共有ライブラリの形を保ったまま `static` に近づけるかを見る |
 | `static` | `--disable-shared` | `libruby.so` を使わず、`ruby` の実行ファイルに組み込む。共有ライブラリのコストの上限を見るための参考 |
 | `march` | `base` + `-march=x86-64-v3`（amd64）または `-mcpu=neoverse-n1`（arm64） | CPU の世代に合わせる。x86-64-v3 は AVX2 の世代で、今のクラウドの amd64 はほぼ全部入る。neoverse-n1 は Graviton2 の世代で、Graviton3・4 や Azure Cobalt でも動く。実機でだけ測る |
 
@@ -23,7 +24,7 @@ Ruby をソースから組むとき、ビルドフラグを変えるだけで速
 
 ### フラグが本当に当たったかの確認
 
-組んだ後に、`RbConfig` の値と、`libruby.so`（`static` は `ruby`）の DWARF の `DW_AT_producer`（コンパイル単位ごとに、実際に渡されたフラグが残る）を `/opt/<名前>/build-info.txt` に書き出し、結果と一緒に残します。設定したつもりのフラグが一部にしか当たっていなかった、という失敗を避けるためです。
+組んだ後に、`RbConfig` の値、`libruby.so`（`static` は `ruby`）の DWARF の `DW_AT_producer`（コンパイル単位ごとに、実際に渡されたフラグが残る）、`libruby.so` の PLT 再配置（`JUMP_SLOT`）の数を `/opt/<名前>/build-info.txt` に書き出し、結果と一緒に残します。設定したつもりのフラグが一部にしか当たっていなかった、という失敗を避けるためです。
 
 ## 結果
 

@@ -1,0 +1,23 @@
+
+ruby-bench: 2026-11-25 43d41e22d7
+base: ruby 3.4.13 (2026-11-19 revision 48857d6f2e) +YJIT +PRISM [aarch64-linux]
+fsi: ruby 3.4.13 (2026-11-19 revision 48857d6f2e) +YJIT +PRISM [aarch64-linux]
+static: ruby 3.4.13 (2026-11-19 revision 48857d6f2e) +YJIT +PRISM [aarch64-linux]
+
+-------------  ------------  ------------  ------------  -----------  --------------  -----------  -------  ---------  -----------  --------  ---------
+bench             base (ms)      fsi (ms)   static (ms)  fsi 1st itr  static 1st itr     base/fsi  p-value        sig  base/static   p-value        sig
+activerecord    86.9 ± 4.2%   84.6 ± 2.7%   72.6 ± 2.7%        1.023           1.015  1.027 (***)  2.6e-07  p < 0.001  1.197 (***)   2.0e-72  p < 0.001
+erubi-rails    497.3 ± 2.2%  461.9 ± 2.1%  429.4 ± 2.6%        1.067           1.168  1.077 (***)  8.3e-07  p < 0.001  1.158 (***)   1.1e-10  p < 0.001
+liquid-render   41.9 ± 3.3%   39.5 ± 3.5%   37.0 ± 2.9%        1.043           1.064  1.062 (***)  6.5e-60  p < 0.001  1.132 (***)  2.2e-155  p < 0.001
+lobsters       382.6 ± 4.4%  367.6 ± 3.5%  348.3 ± 4.3%        0.998           1.039    1.041 (*)    0.048   p < 0.05  1.099 (***)   1.8e-04  p < 0.001
+psych-load     846.8 ± 1.0%  812.8 ± 0.9%  766.8 ± 0.8%        1.059           1.113  1.042 (***)  5.3e-08  p < 0.001  1.104 (***)   1.2e-13  p < 0.001
+railsbench     768.4 ± 1.4%  732.6 ± 1.5%  672.3 ± 3.5%        1.042           1.105  1.049 (***)  1.8e-06  p < 0.001  1.143 (***)   7.3e-08  p < 0.001
+-------------  ------------  ------------  ------------  -----------  --------------  -----------  -------  ---------  -----------  --------  ---------
+
+Legend:
+- fsi 1st itr: ratio of base/fsi time for the first iteration.
+- base/fsi: ratio of base/fsi time. Higher is better for fsi. Above 1 represents a speedup.
+- static 1st itr: ratio of base/static time for the first iteration.
+- base/static: ratio of base/static time. Higher is better for static. Above 1 represents a speedup.
+- ***: p < 0.001, **: p < 0.01, *: p < 0.05 (Welch's t-test)
+

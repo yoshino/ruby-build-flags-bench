@@ -1,0 +1,42 @@
+name: base
+ruby 3.4.13 (2026-11-19 revision 48857d6f2e) +PRISM [aarch64-linux]
+yjit available: true
+ENABLE_SHARED: yes
+optflags: -O3 -fno-fast-math
+CFLAGS: -mbranch-protection=pac-ret -fstack-protector-strong -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2  -O3 -fno-fast-math -ggdb3 -Wall -Wextra -Wdeprecated-declarations -Wdiv-by-zero -Wduplicated-cond -Wimplicit-function-declaration -Wimplicit-int -Wpointer-arith -Wwrite-strings -Wold-style-definition -Wimplicit-fallthrough=0 -Wmissing-noreturn -Wno-cast-function-type -Wno-constant-logical-operand -Wno-long-long -Wno-missing-field-initializers -Wno-overlength-strings -Wno-packed-bitfield-compat -Wno-parentheses-equality -Wno-self-assign -Wno-tautological-compare -Wno-unused-parameter -Wno-unused-value -Wsuggest-attribute=format -Wsuggest-attribute=noreturn -Wunused-variable -Wmisleading-indentation -Wundef  -fPIC
+XCFLAGS: 
+LDFLAGS: -L. -fstack-protector-strong -rdynamic -Wl,-export-dynamic -Wl,--no-as-needed
+DLDFLAGS: -Wl,--compress-debug-sections=zlib
+DW_AT_producer in /opt/base/lib/libruby.so.3.4.13 (compile units, counted):
+    951 clang LLVM (rustc version 1.85.1 (4eb161250 2025-03-15) (built from a source tarball))
+    113 GNU C17 14.2.0 -mbranch-protection=pac-ret -mlittle-endian -mabi=lp64 -ggdb3 -O3 -fstack-protector-strong -fno-fast-math -fPIC -fno-strict-overflow -fvisibility=hidden -fexcess-precision=standard -fasynchronous-unwind-tables
+      1 GNU AS 2.44
+
+name: fsi
+ruby 3.4.13 (2026-11-19 revision 48857d6f2e) +PRISM [aarch64-linux]
+yjit available: true
+ENABLE_SHARED: yes
+optflags: -O3 -fno-semantic-interposition -fno-fast-math
+CFLAGS: -mbranch-protection=pac-ret -fstack-protector-strong -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2  -O3 -fno-semantic-interposition -fno-fast-math -ggdb3 -Wall -Wextra -Wdeprecated-declarations -Wdiv-by-zero -Wduplicated-cond -Wimplicit-function-declaration -Wimplicit-int -Wpointer-arith -Wwrite-strings -Wold-style-definition -Wimplicit-fallthrough=0 -Wmissing-noreturn -Wno-cast-function-type -Wno-constant-logical-operand -Wno-long-long -Wno-missing-field-initializers -Wno-overlength-strings -Wno-packed-bitfield-compat -Wno-parentheses-equality -Wno-self-assign -Wno-tautological-compare -Wno-unused-parameter -Wno-unused-value -Wsuggest-attribute=format -Wsuggest-attribute=noreturn -Wunused-variable -Wmisleading-indentation -Wundef  -fPIC
+XCFLAGS: 
+LDFLAGS: -L. -fstack-protector-strong -rdynamic -Wl,-export-dynamic -Wl,--no-as-needed
+DLDFLAGS: -Wl,--compress-debug-sections=zlib
+DW_AT_producer in /opt/fsi/lib/libruby.so.3.4.13 (compile units, counted):
+    951 clang LLVM (rustc version 1.85.1 (4eb161250 2025-03-15) (built from a source tarball))
+    113 GNU C17 14.2.0 -mbranch-protection=pac-ret -mlittle-endian -mabi=lp64 -ggdb3 -O3 -fstack-protector-strong -fno-semantic-interposition -fno-fast-math -fPIC -fno-strict-overflow -fvisibility=hidden -fexcess-precision=standard -fasynchronous-unwind-tables
+      1 GNU AS 2.44
+
+name: static
+ruby 3.4.13 (2026-11-19 revision 48857d6f2e) +PRISM [aarch64-linux]
+yjit available: true
+ENABLE_SHARED: no
+optflags: -O3 -fno-fast-math
+CFLAGS: -mbranch-protection=pac-ret -fstack-protector-strong -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2  -O3 -fno-fast-math -ggdb3 -Wall -Wextra -Wdeprecated-declarations -Wdiv-by-zero -Wduplicated-cond -Wimplicit-function-declaration -Wimplicit-int -Wpointer-arith -Wwrite-strings -Wold-style-definition -Wimplicit-fallthrough=0 -Wmissing-noreturn -Wno-cast-function-type -Wno-constant-logical-operand -Wno-long-long -Wno-missing-field-initializers -Wno-overlength-strings -Wno-packed-bitfield-compat -Wno-parentheses-equality -Wno-self-assign -Wno-tautological-compare -Wno-unused-parameter -Wno-unused-value -Wsuggest-attribute=format -Wsuggest-attribute=noreturn -Wunused-variable -Wmisleading-indentation -Wundef
+XCFLAGS: 
+LDFLAGS: -L. -fstack-protector-strong -rdynamic -Wl,-export-dynamic
+DLDFLAGS: -Wl,--compress-debug-sections=zlib
+DW_AT_producer in /opt/static/bin/ruby (compile units, counted):
+    951 clang LLVM (rustc version 1.85.1 (4eb161250 2025-03-15) (built from a source tarball))
+    112 GNU C17 14.2.0 -mbranch-protection=pac-ret -mlittle-endian -mabi=lp64 -ggdb3 -O3 -fstack-protector-strong -fno-fast-math -fno-strict-overflow -fvisibility=hidden -fexcess-precision=standard -fPIE -fasynchronous-unwind-tables
+      1 GNU AS 2.44
+

@@ -1,0 +1,23 @@
+
+ruby-bench: 2026-11-25 43d41e22d7
+base: ruby 3.4.13 (2026-11-19 revision 48857d6f2e) +PRISM [aarch64-linux]
+fsi: ruby 3.4.13 (2026-11-19 revision 48857d6f2e) +PRISM [aarch64-linux]
+static: ruby 3.4.13 (2026-11-19 revision 48857d6f2e) +PRISM [aarch64-linux]
+
+-------------  -------------  -------------  -------------  -----------  --------------  -----------  -------  ---------  -----------  -------  ---------
+bench              base (ms)       fsi (ms)    static (ms)  fsi 1st itr  static 1st itr     base/fsi  p-value        sig  base/static  p-value        sig
+activerecord    199.3 ± 2.7%   209.0 ± 2.5%   172.3 ± 2.2%        0.994           1.025  0.953 (***)  1.4e-10  p < 0.001  1.157 (***)  7.6e-34  p < 0.001
+erubi-rails     835.1 ± 1.3%   831.0 ± 1.4%   792.3 ± 1.9%        1.014           1.079        1.005    0.459             1.054 (***)  2.8e-06  p < 0.001
+liquid-render    90.6 ± 2.0%    90.6 ± 2.1%    84.4 ± 7.3%        1.011           1.071        0.999    0.847             1.073 (***)  8.1e-17  p < 0.001
+lobsters        602.9 ± 2.1%   607.8 ± 1.7%   589.7 ± 3.2%        0.994           1.022        0.992    0.390                   1.022    0.101
+psych-load     1458.9 ± 0.6%  1493.9 ± 0.6%  1388.5 ± 0.5%        0.991           1.063  0.977 (***)  9.1e-08  p < 0.001  1.051 (***)  6.0e-13  p < 0.001
+railsbench     1385.3 ± 1.1%  1377.8 ± 0.9%  1339.2 ± 1.6%        1.008           1.039        1.005    0.255             1.034 (***)  7.8e-05  p < 0.001
+-------------  -------------  -------------  -------------  -----------  --------------  -----------  -------  ---------  -----------  -------  ---------
+
+Legend:
+- fsi 1st itr: ratio of base/fsi time for the first iteration.
+- base/fsi: ratio of base/fsi time. Higher is better for fsi. Above 1 represents a speedup.
+- static 1st itr: ratio of base/static time for the first iteration.
+- base/static: ratio of base/static time. Higher is better for static. Above 1 represents a speedup.
+- ***: p < 0.001, **: p < 0.01, *: p < 0.05 (Welch's t-test)
+
