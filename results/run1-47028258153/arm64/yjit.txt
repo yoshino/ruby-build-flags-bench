@@ -1,0 +1,27 @@
+ruby-bench: 2026-11-25 43d41e22d7
+base: ruby 3.4.13 (2026-11-19 revision 48857d6f2e) +YJIT +PRISM [aarch64-linux]
+fsi: ruby 3.4.13 (2026-11-19 revision 48857d6f2e) +YJIT +PRISM [aarch64-linux]
+bsym: ruby 3.4.13 (2026-11-19 revision 48857d6f2e) +YJIT +PRISM [aarch64-linux]
+static: ruby 3.4.13 (2026-11-19 revision 48857d6f2e) +YJIT +PRISM [aarch64-linux]
+march: ruby 3.4.13 (2026-11-19 revision 48857d6f2e) +YJIT +PRISM [aarch64-linux]
+
+-------------  -------------  -------------  -------------  -------------  -------------  -----------  ------------  --------------  -------------  -----------  --------  ---------  -----------  --------  ---------  -----------  --------  ---------  -----------  -------  ---------
+bench              base (ms)       fsi (ms)      bsym (ms)    static (ms)     march (ms)  fsi 1st itr  bsym 1st itr  static 1st itr  march 1st itr     base/fsi   p-value        sig    base/bsym   p-value        sig  base/static   p-value        sig   base/march  p-value        sig
+activerecord    139.9 ± 0.5%   136.4 ± 1.4%   133.9 ± 1.4%   131.4 ± 1.7%   145.7 ± 1.2%        1.064         1.036           1.085          0.998  1.026 (***)   1.0e-21  p < 0.001  1.045 (***)   8.0e-36  p < 0.001  1.065 (***)   4.5e-41  p < 0.001  0.960 (***)  3.7e-33  p < 0.001
+erubi-rails    1023.8 ± 0.4%   947.1 ± 0.4%   900.1 ± 0.8%   910.3 ± 0.8%  1013.8 ± 0.9%        1.063         1.083           1.128          1.009  1.081 (***)   2.5e-19  p < 0.001  1.137 (***)   6.2e-17  p < 0.001  1.125 (***)   1.4e-15  p < 0.001    1.010 (*)    0.012   p < 0.05
+liquid-render    74.9 ± 1.2%    68.5 ± 1.0%    69.2 ± 0.8%    69.5 ± 0.8%    73.5 ± 0.8%        1.051         1.075           1.083          1.018  1.094 (***)  3.0e-141  p < 0.001  1.082 (***)  5.4e-124  p < 0.001  1.078 (***)  9.3e-122  p < 0.001  1.019 (***)  8.3e-33  p < 0.001
+lobsters        840.8 ± 1.9%   826.7 ± 2.2%   810.8 ± 1.6%   819.7 ± 2.0%   847.4 ± 3.0%        0.978         0.984           1.009          1.007        1.017     0.098             1.037 (***)   3.5e-04  p < 0.001    1.026 (*)     0.012   p < 0.05        0.992    0.517
+psych-load     1292.4 ± 0.2%  1245.5 ± 0.5%  1259.5 ± 0.8%  1243.6 ± 2.2%  1304.7 ± 0.4%        1.037         1.037           1.018          0.982  1.038 (***)   1.3e-11  p < 0.001  1.026 (***)   3.3e-06  p < 0.001  1.039 (***)   3.8e-04  p < 0.001  0.991 (***)  4.5e-05  p < 0.001
+railsbench     2048.6 ± 1.4%  1983.3 ± 2.6%  1946.6 ± 0.8%  1952.2 ± 0.5%  2099.6 ± 1.6%        1.046         1.032           1.078          1.031   1.033 (**)     0.005   p < 0.01  1.052 (***)   1.9e-07  p < 0.001  1.049 (***)   1.0e-06  p < 0.001   0.976 (**)    0.003   p < 0.01
+-------------  -------------  -------------  -------------  -------------  -------------  -----------  ------------  --------------  -------------  -----------  --------  ---------  -----------  --------  ---------  -----------  --------  ---------  -----------  -------  ---------
+
+Legend:
+- fsi 1st itr: ratio of base/fsi time for the first iteration.
+- base/fsi: ratio of base/fsi time. Higher is better for fsi. Above 1 represents a speedup.
+- bsym 1st itr: ratio of base/bsym time for the first iteration.
+- base/bsym: ratio of base/bsym time. Higher is better for bsym. Above 1 represents a speedup.
+- static 1st itr: ratio of base/static time for the first iteration.
+- base/static: ratio of base/static time. Higher is better for static. Above 1 represents a speedup.
+- march 1st itr: ratio of base/march time for the first iteration.
+- base/march: ratio of base/march time. Higher is better for march. Above 1 represents a speedup.
+- ***: p < 0.001, **: p < 0.01, *: p < 0.05 (Welch's t-test)
