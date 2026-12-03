@@ -1,0 +1,72 @@
+name: bench
+
+# 実機（GitHub ホストのランナー）で、Ruby のビルドフラグの変種を ruby-bench で比べる。
+# 1 つのジョブ（同じ VM）の中で全変種を組み、交互に走らせるので、VM ごとの性能差は比に入らない。
+on:
+  workflow_dispatch:
+    inputs:
+      benches:
+        description: "走らせるベンチマーク（空白区切り）"
+        default: "railsbench lobsters erubi-rails activerecord liquid-render psych-load"
+
+permissions:
+  contents: read
+
+env:
+  RUBY_BENCH_REPO: https://github.com/ruby/ruby-bench.git
+  RUBY_BENCH_COMMIT: 43d41e22d7fa42e15d07b44e8c78c44960a3feac
+
+jobs:
+  bench:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # x86-64-v3 は AVX2 世代（Haswell・Zen 以降）。今のクラウドの amd64 はほぼ全部これに入る
+          - runner: ubuntu-24.04
+            arch: amd64
+            march: -march=x86-64-v3
+          # neoverse-n1 は Graviton2 の世代。Graviton3・4 や Azure Cobalt でも動く
+          - runner: ubuntu-24.04-arm
+            arch: arm64
+            march: -mcpu=neoverse-n1
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Fetch ruby-bench
+        run: |
+          git clone --quiet "$RUBY_BENCH_REPO" ruby-bench
+          git -C ruby-bench checkout --quiet --detach "$RUBY_BENCH_COMMIT"
+
+      - name: Build the variants
+        env:
+          MARCH_FLAG: ${{ matrix.march }}
+          BENCHES: ${{ inputs.benches }}
+        run: |
+          docker buildx build --progress=plain --load --target bench \
+            --build-arg MARCH_FLAG="$MARCH_FLAG" --build-arg BENCHES="$BENCHES" \
+            --build-context ruby-bench=ruby-bench -t rubyflags-bench .
+
+      - name: Benchmark
+        env:
+          BENCHES: ${{ inputs.benches }}
+          OUT: results/${{ matrix.arch }}
+        run: scripts/run-bench.sh rubyflags-bench "$OUT"
+
+      - name: Summarize
+        env:
+          OUT: results/${{ matrix.arch }}
+        run: |
+          docker run --rm --network none -v "$PWD:/w" rubyflags-bench \
+            /opt/base/bin/ruby /w/scripts/summarize.rb "/w/$OUT/interp.json" "/w/$OUT/yjit.json" | tee "$OUT/summary.md"
+          { echo "## ${{ matrix.arch }}"; echo; cat "$OUT/summary.md"; } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: results-${{ matrix.arch }}
+          path: results/${{ matrix.arch }}
